@@ -1,0 +1,13 @@
+﻿# 2nd-Order Delta-Sigma ADC + Decimation Filter Specifications
+Signal Bandwidth (fB)     : 1000 Hz (1 kHz)
+Oversampling Ratio (OSR)  : 64
+Sampling Frequency (fs)   : 128000 Hz (128 kHz)  [Option: 256 kHz with OSR=128]
+Reference Voltage (Vref)  : 1.0 V (Quantizer feedback: +1.0 V / -1.0 V)
+Test Input Tone (fin)     : 250 Hz (between 200 Hz and 400 Hz)
+Input Amplitude (Ain)     : 0.5 V (0.5 * Vref, keeps 2nd-order loop stable)
+Modulator Order (L)       : 2 (1-bit quantizer)
+CIC Filter Order (N)      : 3 (L + 1 = 3, Sinc^3)
+CIC Decimation Factor (R) : 64
+CIC Output Bit Width      : 19 bits minimum (1 + 3 * log2(64) = 19; use 20-24 bits signed)
+Final Output Resolution   : 16-bit PCM (Target ENOB >= 12 bits sim)
+Shared Bitstream File     : bs_out_ideal.txt (1 bit per line: 0 or 1)
